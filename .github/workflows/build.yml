@@ -44,9 +44,11 @@ jobs:
           docker run --rm -v "$PWD:/ext" -w /ext -e TS -e TEST_PHP_ARGS "$IMAGE" sh -exc '
             test "$(php -r "echo ZEND_THREAD_SAFE ? \"zts\" : \"nts\";")" = "$TS"
             if [ -f /etc/alpine-release ]; then apk add --no-cache $PHPIZE_DEPS; fi
+            docker-php-ext-install pcntl
             phpize
             ./configure
             make
+            cp "$(php-config --extension-dir)/pcntl.so" modules/
             make test TESTS=--show-diff
           '
       # PIE finds the binary by this name.

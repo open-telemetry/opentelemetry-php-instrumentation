@@ -34,6 +34,14 @@ The extension can be installed in all of the usual ways:
 pecl install opentelemetry
 ```
 
+### pie
+
+```shell
+pie install open-telemetry/ext-opentelemetry
+```
+
+Requires [PIE](https://github.com/php/pie) 1.3.8 or newer. Prebuilt binaries are used from PIE 1.4.
+
 ### php-extension-installer
 
 If you are using the [official PHP docker images](https://hub.docker.com/_/php) then you can use
