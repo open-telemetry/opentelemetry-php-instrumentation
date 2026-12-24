@@ -6,7 +6,8 @@
   "license": "Apache-2.0",
   "php-ext": {
     "extension-name": "opentelemetry",
-    "build-path": "ext"
+    "build-path": "ext",
+    "download-url-method": ["pre-packaged-binary", "composer-default"]
   },
   "require": {
     "php": "^8.0"
